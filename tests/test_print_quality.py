@@ -247,9 +247,11 @@ class Ironing(unittest.TestCase):
         p = service.preview(owner_design(ironing={"on": False}), owner_status(), tlh.CFG_PURGE)
         self.assertEqual(p["ironing"], {"roles": [], "minutes": 0})
 
-    def test_decoration_ironed_only_when_asked(self):
+    def test_decoration_ironed_by_default(self):
         self.assertEqual(service.iron_roles({}, ["plate", "text", "from", "deco"]),
-                         ("plate", "text", "from"))
+                         ("plate", "text", "from", "deco"))
+        self.assertEqual(service.iron_roles({"ironing": {"deco": False}},
+                                            ["plate", "text", "deco"]), ("plate", "text"))
         self.assertEqual(service.iron_roles({"ironing": {"deco": True, "plate": False}},
                                             ["plate", "text", "deco"]), ("text", "deco"))
 

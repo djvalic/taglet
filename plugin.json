@@ -1,7 +1,7 @@
 {
   "name": "taglet",
   "description": "Taglet: type a name and print a gift tag (To and From) or a door sign, with holiday themes, keychain, ornament and label templates; one colour, or more on a printer with more than one filament (page in Mainsail's menu; TAGLET for the link)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "djvalic",
   "url": "https://github.com/djvalic/taglet",
   "requires_os": "1.22",

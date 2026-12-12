@@ -298,7 +298,7 @@ def colour_plan(design, sl, multi_ok):
     return roles, own, mode
 
 
-IRON_DEFAULT = {"plate": True, "text": True, "deco": False}
+IRON_DEFAULT = {"plate": True, "text": True, "deco": True}
 
 
 def iron_all(design):
@@ -316,8 +316,8 @@ def wipe(design):
 
 def iron_roles(design, roles):
     """The colour roles whose tops are ironed: design ironing = {"on",
-    "plate", "text" (the letters, From line and border), "deco"}; plate and
-    letters on by default."""
+    "plate", "text" (the letters, From line and border), "deco"}; all on
+    by default (the decoration's top lines showed on a print, 2026-12-11)."""
     ir = design.get("ironing")
     if ir is False:
         return ()

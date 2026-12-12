@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The decoration's top is ironed too by default (its top lines showed on a print); the colour change purge is unchanged. Untick "the decoration" under ironing to leave it out.
+
 ## 0.1.1
 
 - Ironing irons the white (plate) at 30 mm/s with 15 % flow, like the letters: at 60 mm/s the top lines still showed on a whole plate.

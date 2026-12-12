@@ -12,7 +12,7 @@
            d: {template: 'gift', size: null, font: null, text: {}, raise: null,
                border: false, hole: true, mount: 'screws', labels: true,
                holiday: '', theme: '', material: 'PLA', purge_volume: 80,
-               ironing: {on: true, plate: true, plate_all: true, text: true, deco: false},
+               ironing: {on: true, plate: true, plate_all: true, text: true, deco: true},
                wipe: true,
                colours: {mode: 'single', plate: 0, text: 0, from: 0, deco: 0}}};
 
