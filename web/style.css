@@ -45,6 +45,7 @@ textarea { resize: vertical; }
 .btn { background: var(--accent); color: #1f232b; border: 0; border-radius: 8px;
   padding: .5rem .9rem; font: inherit; font-weight: 600; cursor: pointer; min-height: 40px;
   display: inline-flex; align-items: center; gap: .35rem; }
+a.btn { text-decoration: none; }
 .btn.small { padding: .3rem .6rem; min-height: 34px; font-size: .86rem; }
 .btn.ghost { background: var(--surface2); color: var(--text); font-weight: 500;
   border: 2px solid transparent; }

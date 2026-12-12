@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- After Print or Save to the printer, a button leads back to the printer's page: "Back to Mainsail" or "Back to Fluidd", whichever the printer shows (the page you came from when that was the printer's own).
+
 ## 0.1.2
 
 - The decoration's top is ironed too by default (its top lines showed on a print); the colour change purge is unchanged. Untick "the decoration" under ironing to leave it out.

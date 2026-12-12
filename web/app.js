@@ -455,8 +455,32 @@
           s.minutes + ' min' + (s.ironing && s.ironing.minutes ? ' (ironing ' +
           Math.max(1, Math.round(s.ironing.minutes)) + ')' : '') + (s.changes ? ', ' + s.changes + ' colour change' +
           (s.changes > 1 ? 's' : '') : '') + '.', 'ok');
+      showBack();
     }).catch(function (e) { say(e.message, 'error'); })
       .then(function () { S.busy = false; });
+  }
+  // After a print or a save: a way back to the printer's own page
+  // (Mainsail or Fluidd, whichever serves /), the page the user came from
+  // when that was one of the printer's own
+  function backTarget() {
+    var r = document.referrer;
+    try {
+      var u = new URL(r);
+      if (u.host === location.host && u.pathname.indexOf('/server/taglet') !== 0) return r;
+    } catch (e) { /* no referrer */ }
+    return '/';
+  }
+  function showBack() {
+    var a = $('back-ui');
+    a.href = backTarget();
+    show('back-row', true);
+    if (S.uiName) return;
+    fetch('/', {cache: 'no-store'}).then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (html) {
+        var t = (/<title>([^<]*)/i.exec(html) || [])[1] || '';
+        S.uiName = /mainsail/i.test(t) ? 'Mainsail' : /fluidd/i.test(t) ? 'Fluidd' : '';
+        if (S.uiName) a.textContent = 'Back to ' + S.uiName;
+      }).catch(function () { /* keeps "Back to the printer" */ });
   }
   function confirmPrint() {
     var p = S.preview;
