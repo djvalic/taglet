@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taglet</title>
+<link rel="stylesheet" href="/server/taglet/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="back" href="/" title="Back to the printer">&larr;</a>
+    <h1>Taglet</h1>
+    <span class="ver" id="ver"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <div id="msg" class="msg"></div>
+
+  <div class="layout">
+    <div class="form">
+      <!-- 1: what to make -->
+      <section class="card">
+        <h2>1. What are you making?</h2>
+        <div class="cards" id="templates"></div>
+      </section>
+
+      <!-- 2: a theme (gift tag and door sign) -->
+      <section class="card hidden" id="theme-card">
+        <h2>2. A theme</h2>
+        <p class="muted small" id="theme-help"></p>
+        <div class="row wrap" id="holidays"></div>
+        <div class="themes" id="themes"></div>
+      </section>
+
+      <!-- 3: the words -->
+      <section class="card">
+        <h2 id="words-title">3. The words</h2>
+        <div id="fields"></div>
+        <label class="check hidden" id="labels-row"><input type="checkbox" id="labels" checked>
+          Print the words "To" and "From"</label>
+      </section>
+
+      <!-- 4: the look -->
+      <section class="card">
+        <h2 id="look-title">4. Size and look</h2>
+        <div class="row wrap" id="sizes"></div>
+        <h3>Font</h3>
+        <div class="fonts" id="fonts"></div>
+        <div class="row wrap">
+          <label class="small">Letters stand up
+            <select id="raise">
+              <option value="low">a little</option>
+              <option value="medium">more</option>
+              <option value="high">a lot</option>
+            </select></label>
+          <label class="check hidden" id="border-row"><input type="checkbox" id="border"> Raised border</label>
+          <label class="check hidden" id="hole-row"><input type="checkbox" id="hole" checked> Hole</label>
+          <label class="small hidden" id="mount-row">Mounting
+            <select id="mount">
+              <option value="screws">two screw holes</option>
+              <option value="flat">flat back (for tape)</option>
+            </select></label>
+        </div>
+        <h3>Finish</h3>
+        <label class="check"><input type="checkbox" id="iron-on" checked>
+          Iron the tops: the nozzle goes over them again to smooth them (slower)</label>
+        <div class="row wrap" id="iron-parts">
+          <label class="check"><input type="checkbox" id="iron-plate" checked> the plate</label>
+          <label class="check"><input type="checkbox" id="iron-band"> only round the letters (faster)</label>
+          <label class="check"><input type="checkbox" id="iron-text" checked> the letters</label>
+          <label class="check hidden" id="iron-deco-row"><input type="checkbox" id="iron-deco">
+            the decoration</label>
+          <span class="small muted" id="iron-time"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="wipe" checked>
+          Wipe the nozzle on the last line when it pulls the filament back (fewer strings
+          between the letters)</label>
+      </section>
+
+      <!-- 5: colours -->
+      <section class="card">
+        <h2 id="colour-title">5. Colours</h2>
+        <div class="row wrap">
+          <button class="btn ghost small sel" data-mode="single" id="mode-single">One colour</button>
+          <button class="btn ghost small" data-mode="multi" id="mode-multi">More colours</button>
+        </div>
+        <p class="small muted" id="multi-why"></p>
+        <div id="roles"></div>
+        <p class="small purge hidden" id="purge-why"></p>
+        <label class="small hidden" id="purge-row">Purge per colour change
+          <input type="number" id="purge-volume" min="20" max="400" step="10" value="80"> mm³
+          <span class="muted">(more if old colour shows in the new one)</span></label>
+        <div class="row hidden" id="material-row">
+          <label class="small">Material
+            <select id="material"></select></label>
+          <span class="small muted">No filament slots found: pick what is loaded.</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="side">
+      <!-- the preview -->
+      <section class="card sticky">
+        <div class="row between">
+          <h2>Preview</h2>
+          <div class="row">
+            <button class="btn ghost small sel" id="view-top">Top</button>
+            <button class="btn ghost small" id="view-3d">3D</button>
+            <button class="btn ghost small" id="view-bed">On the bed</button>
+          </div>
+        </div>
+        <div id="preview" class="preview"></div>
+        <ul class="notes" id="notes"></ul>
+        <p class="small muted" id="summary"></p>
+        <div class="row wrap">
+          <button class="btn" id="print-btn">Print</button>
+          <button class="btn ghost" id="save-btn">Save to the printer</button>
+        </div>
+        <div class="confirm hidden" id="confirm">
+          <p id="confirm-text"></p>
+          <div class="row">
+            <button class="btn" id="confirm-yes">Start the print</button>
+            <button class="btn ghost" id="confirm-no">Not now</button>
+          </div>
+        </div>
+        <h3>Download</h3>
+        <div class="row wrap" id="downloads">
+          <button class="btn ghost small" data-fmt="3mf">3MF (all colours)</button>
+          <button class="btn ghost small" data-fmt="stl">STL (all)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="/server/taglet/app.js"></script>
+</body>
+</html>
