@@ -115,12 +115,13 @@ class Ironing(unittest.TestCase):
 
     def test_a_few_minutes(self):
         # the owner's holly tag (large, 0.6) and a plain medium gift tag at
-        # 0.4: the whole plate by default, a band round the letters faster
+        # 0.4: the whole plate by default at 30 mm/s (9.3 min for the large
+        # holly tag; 60 mm/s left the top lines showing on the candy cane)
         d, st = holly3()
         for dd, s_ in ((d, st), (tlh.gift(colours={"mode": "multi", "plate": 1, "text": 2}),
                                  tlh.status("ifs", 1))):
             p = service.preview(dd, s_, tlh.CFG_PURGE)
-            self.assertLess(p["ironing"]["minutes"], 8.0)
+            self.assertLess(p["ironing"]["minutes"], 12.0)
             self.assertGreater(p["ironing"]["minutes"], 1.0)
             fn, text, s = service.make(dd, s_, tlh.CFG_PURGE)
             off = service.make(dict(dd, ironing={"on": False}), s_, tlh.CFG_PURGE)[2]

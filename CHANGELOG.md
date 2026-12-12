@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Ironing irons the white (plate) at 30 mm/s with 15 % flow, like the letters: at 60 mm/s the top lines still showed on a whole plate.
+- The test page (tools/dev_server.py) can be opened from a phone: TAGLET_DEV_BIND=0.0.0.0.
+
 ## 0.1.0
 
 - First release: a page (Mainsail menu, `TAGLET` for the link) that

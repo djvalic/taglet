@@ -5,4 +5,4 @@
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"

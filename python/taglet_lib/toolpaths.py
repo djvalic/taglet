@@ -29,14 +29,15 @@ SPARSE = 0.20            # sparse fill density in the plate's middle
 BOTTOM_MM = 0.6          # solid layers at the bottom (mm)
 TOP_MM = 0.8             # solid layers under the raised parts (mm)
 # Ironing: lines 0.375 x the nozzle apart (0.15 mm for 0.4, as Bambu
-# Studio's default; 0.225 for 0.6), 12 % of the flow of a line that wide
-# and one layer high. The plate's long lines go at 60 mm/s, the letters'
-# short ones at 30 (a trickle either way: half a mm³/s at most). The plate is
+# Studio's default; 0.225 for 0.6), 15 % of the flow of a line that wide
+# and one layer high, at 30 mm/s for the plate and the letters alike (the
+# plate at 60 left the top lines showing on a whole-plate candy cane print:
+# only the slow corners round the letters came out smooth). The plate is
 # ironed in a band round the raised parts (IRON_BAND mm, where it shows
 # most), or all of it when asked.
-IRON_FLOW = 0.12
+IRON_FLOW = 0.15
 IRON_SPEED = 30.0
-IRON_SPEED_PLATE = 60.0
+IRON_SPEED_PLATE = 30.0
 IRON_BAND = 3.0
 
 

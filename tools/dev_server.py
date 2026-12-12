@@ -127,4 +127,5 @@ if __name__ == "__main__":
         PRINTERS["ifs"]["save_variables"]["variables"]["use_trash_on_print"] = int(v)
     port = int(args[0]) if args else 8766
     print("http://localhost:%d/server/taglet/ui  (printer: %s)" % (port, PRINTER))
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    # TAGLET_DEV_BIND=0.0.0.0 to open it from a phone on the same network
+    ThreadingHTTPServer((os.environ.get("TAGLET_DEV_BIND", "127.0.0.1"), port), Handler).serve_forever()
